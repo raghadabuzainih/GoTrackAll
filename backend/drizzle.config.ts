@@ -1,9 +1,7 @@
-import { config } from 'dotenv';
+import {env} from "./src/config/env.js"
 import { defineConfig } from 'drizzle-kit';
 
-config({ quiet: true });
-
-if (!process.env.DATABASE_URL) {
+if (!env.DATABASE_URL) {
   throw new Error('DATABASE_URL is missing in backend/.env');
 }
 
@@ -12,8 +10,8 @@ export default defineConfig({
   // Every module keeps its tables in its own *.schema.ts file
   schema: './src/modules/**/*.schema.ts',
   // Generated SQL migration files go here
-  out: './drizzle',
+  out: './migrations',
   dbCredentials: {
-    url: process.env.DATABASE_URL,
+    url: env.DATABASE_URL,
   }
 });
