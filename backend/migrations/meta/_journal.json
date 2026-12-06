@@ -15,6 +15,34 @@
       "when": 1796487681672,
       "tag": "0001_aromatic_ezekiel",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796496008818,
+      "tag": "0002_special_scalphunter",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796501340439,
+      "tag": "0003_yielding_overlord",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796501430992,
+      "tag": "0004_chubby_hedge_knight",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796502550047,
+      "tag": "0005_fair_the_anarchist",
+      "breakpoints": true
     }
   ]
 }

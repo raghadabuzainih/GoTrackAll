@@ -26,3 +26,17 @@ export function todayInTimeZone(timeZone: string): string {
 
   return `${get('year')}-${get('month')}-${get('day')}`;
 }
+
+/** Adds (or subtracts, if negative) whole days to a "YYYY-MM-DD" date: addDays("2026-12-27", 3) -> "2026-12-30". */
+export function addDays(date: string, days: number): string {
+  // Work in UTC so daylight-saving changes can't shift the result
+  const result = new Date(`${date}T00:00:00Z`);
+  result.setUTCDate(result.getUTCDate() + days);
+  return result.toISOString().slice(0, 10);
+}
+
+/** Whole days from one "YYYY-MM-DD" date to another: daysBetween("2026-12-25", "2026-12-27") -> 2. */
+export function daysBetween(from: string, to: string): number {
+  const MS_PER_DAY = 24 * 60 * 60 * 1000;
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / MS_PER_DAY);
+}

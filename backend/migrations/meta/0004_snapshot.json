@@ -1,0 +1,719 @@
+{
+  "id": "9e8b736e-c8ac-43bd-8c8f-9e187405c548",
+  "prevId": "d32b710b-a541-425b-ad96-613c51c18a57",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.debts": {
+      "name": "debts",
+      "schema": "",
+      "columns": {
+        "item_id": {
+          "name": "item_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "category": {
+          "name": "category",
+          "type": "item_category",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'debt'"
+        },
+        "direction": {
+          "name": "direction",
+          "type": "debt_direction",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "person_name": {
+          "name": "person_name",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amount": {
+          "name": "amount",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "due_date": {
+          "name": "due_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "debts_item_fk": {
+          "name": "debts_item_fk",
+          "tableFrom": "debts",
+          "tableTo": "tracked_items",
+          "columnsFrom": [
+            "item_id",
+            "category"
+          ],
+          "columnsTo": [
+            "id",
+            "category"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "debts_category_check": {
+          "name": "debts_category_check",
+          "value": "\"debts\".\"category\" = 'debt'"
+        },
+        "debts_amount_positive": {
+          "name": "debts_amount_positive",
+          "value": "\"debts\".\"amount\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.documents": {
+      "name": "documents",
+      "schema": "",
+      "columns": {
+        "item_id": {
+          "name": "item_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "category": {
+          "name": "category",
+          "type": "item_category",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'document'"
+        },
+        "issue_date": {
+          "name": "issue_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "expiry_date": {
+          "name": "expiry_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "documents_item_fk": {
+          "name": "documents_item_fk",
+          "tableFrom": "documents",
+          "tableTo": "tracked_items",
+          "columnsFrom": [
+            "item_id",
+            "category"
+          ],
+          "columnsTo": [
+            "id",
+            "category"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "documents_category_check": {
+          "name": "documents_category_check",
+          "value": "\"documents\".\"category\" = 'document'"
+        },
+        "documents_issue_before_expiry": {
+          "name": "documents_issue_before_expiry",
+          "value": "\"documents\".\"issue_date\" IS NULL OR \"documents\".\"issue_date\" <= \"documents\".\"expiry_date\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.food_items": {
+      "name": "food_items",
+      "schema": "",
+      "columns": {
+        "item_id": {
+          "name": "item_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "category": {
+          "name": "category",
+          "type": "item_category",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'food'"
+        },
+        "expiry_date": {
+          "name": "expiry_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "food_items_item_fk": {
+          "name": "food_items_item_fk",
+          "tableFrom": "food_items",
+          "tableTo": "tracked_items",
+          "columnsFrom": [
+            "item_id",
+            "category"
+          ],
+          "columnsTo": [
+            "id",
+            "category"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "food_items_category_check": {
+          "name": "food_items_category_check",
+          "value": "\"food_items\".\"category\" = 'food'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.medicines": {
+      "name": "medicines",
+      "schema": "",
+      "columns": {
+        "item_id": {
+          "name": "item_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "category": {
+          "name": "category",
+          "type": "item_category",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'medicine'"
+        },
+        "expiry_date": {
+          "name": "expiry_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "medicines_item_fk": {
+          "name": "medicines_item_fk",
+          "tableFrom": "medicines",
+          "tableTo": "tracked_items",
+          "columnsFrom": [
+            "item_id",
+            "category"
+          ],
+          "columnsTo": [
+            "id",
+            "category"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "medicines_category_check": {
+          "name": "medicines_category_check",
+          "value": "\"medicines\".\"category\" = 'medicine'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.personal_care": {
+      "name": "personal_care",
+      "schema": "",
+      "columns": {
+        "item_id": {
+          "name": "item_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "category": {
+          "name": "category",
+          "type": "item_category",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'personal_care'"
+        },
+        "expiry_date": {
+          "name": "expiry_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "opened_date": {
+          "name": "opened_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pao_months": {
+          "name": "pao_months",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "personal_care_item_fk": {
+          "name": "personal_care_item_fk",
+          "tableFrom": "personal_care",
+          "tableTo": "tracked_items",
+          "columnsFrom": [
+            "item_id",
+            "category"
+          ],
+          "columnsTo": [
+            "id",
+            "category"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "personal_care_category_check": {
+          "name": "personal_care_category_check",
+          "value": "\"personal_care\".\"category\" = 'personal_care'"
+        },
+        "personal_care_pao_range": {
+          "name": "personal_care_pao_range",
+          "value": "\"personal_care\".\"pao_months\" BETWEEN 1 AND 120"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.personal_reminders": {
+      "name": "personal_reminders",
+      "schema": "",
+      "columns": {
+        "item_id": {
+          "name": "item_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "category": {
+          "name": "category",
+          "type": "item_category",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'reminder'"
+        },
+        "remind_date": {
+          "name": "remind_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "remind_time": {
+          "name": "remind_time",
+          "type": "time",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "personal_reminders_item_fk": {
+          "name": "personal_reminders_item_fk",
+          "tableFrom": "personal_reminders",
+          "tableTo": "tracked_items",
+          "columnsFrom": [
+            "item_id",
+            "category"
+          ],
+          "columnsTo": [
+            "id",
+            "category"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "personal_reminders_category_check": {
+          "name": "personal_reminders_category_check",
+          "value": "\"personal_reminders\".\"category\" = 'reminder'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.tasks": {
+      "name": "tasks",
+      "schema": "",
+      "columns": {
+        "item_id": {
+          "name": "item_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "category": {
+          "name": "category",
+          "type": "item_category",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'task'"
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "deadline": {
+          "name": "deadline",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "tasks_item_fk": {
+          "name": "tasks_item_fk",
+          "tableFrom": "tasks",
+          "tableTo": "tracked_items",
+          "columnsFrom": [
+            "item_id",
+            "category"
+          ],
+          "columnsTo": [
+            "id",
+            "category"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "tasks_category_check": {
+          "name": "tasks_category_check",
+          "value": "\"tasks\".\"category\" = 'task'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.tracked_items": {
+      "name": "tracked_items",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "category": {
+          "name": "category",
+          "type": "item_category",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reminder_days_before": {
+          "name": "reminder_days_before",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "tracked_items_user_category_created_idx": {
+          "name": "tracked_items_user_category_created_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "category",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tracked_items_user_active_idx": {
+          "name": "tracked_items_user_active_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"tracked_items\".\"completed_at\" IS NULL",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tracked_items_user_id_users_id_fk": {
+          "name": "tracked_items_user_id_users_id_fk",
+          "tableFrom": "tracked_items",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tracked_items_id_category_unique": {
+          "name": "tracked_items_id_category_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "id",
+            "category"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "tracked_items_reminder_days_before_range": {
+          "name": "tracked_items_reminder_days_before_range",
+          "value": "\"tracked_items\".\"reminder_days_before\" BETWEEN 0 AND 365"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.users": {
+      "name": "users",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "password_hash": {
+          "name": "password_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "timezone": {
+          "name": "timezone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'UTC'"
+        },
+        "token_version": {
+          "name": "token_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "users_email_unique": {
+          "name": "users_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "users_email_lowercase": {
+          "name": "users_email_lowercase",
+          "value": "\"users\".\"email\" = lower(\"users\".\"email\")"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.debt_direction": {
+      "name": "debt_direction",
+      "schema": "public",
+      "values": [
+        "i_owe",
+        "owed_to_me"
+      ]
+    },
+    "public.item_category": {
+      "name": "item_category",
+      "schema": "public",
+      "values": [
+        "task",
+        "document",
+        "debt",
+        "personal_care",
+        "medicine",
+        "food",
+        "reminder"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {
+    "public.item_due_dates": {
+      "columns": {
+        "item_id": {
+          "name": "item_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "due_date": {
+          "name": "due_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "definition": "\n  SELECT \"tasks\".\"item_id\" AS item_id, \"tasks\".\"deadline\" AS due_date FROM \"tasks\"\n  UNION ALL\n  SELECT \"documents\".\"item_id\", \"documents\".\"expiry_date\" FROM \"documents\"\n  UNION ALL\n  SELECT \"debts\".\"item_id\", \"debts\".\"due_date\" FROM \"debts\" WHERE \"debts\".\"due_date\" IS NOT NULL\n  UNION ALL\n  SELECT \"personal_care\".\"item_id\", LEAST(\n  \"personal_care\".\"expiry_date\",\n  (\"personal_care\".\"opened_date\" + make_interval(months => \"personal_care\".\"pao_months\"::int))::date\n) FROM \"personal_care\" WHERE LEAST(\n  \"personal_care\".\"expiry_date\",\n  (\"personal_care\".\"opened_date\" + make_interval(months => \"personal_care\".\"pao_months\"::int))::date\n) IS NOT NULL\n  UNION ALL\n  SELECT \"medicines\".\"item_id\", \"medicines\".\"expiry_date\" FROM \"medicines\"\n  UNION ALL\n  SELECT \"food_items\".\"item_id\", \"food_items\".\"expiry_date\" FROM \"food_items\"\n  UNION ALL\n  SELECT \"personal_reminders\".\"item_id\", \"personal_reminders\".\"remind_date\" FROM \"personal_reminders\"\n",
+      "name": "item_due_dates",
+      "schema": "public",
+      "isExisting": false,
+      "materialized": false
+    }
+  },
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
