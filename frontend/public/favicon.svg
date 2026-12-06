@@ -1,0 +1,29 @@
+<svg width="88" height="88" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="LifeTracker &#194;&#183; Brand identity">
+<g id="Primary wordmark">
+<g id="Original LifeTracker mark" clip-path="url(#clip0_0_1)">
+<g id="Generated icon">
+<g id="LifeTracker symbol" clip-path="url(#clip1_0_1)">
+<g id="app-tile">
+<path id="Vector" d="M68.75 0H19.25C8.61852 0 0 8.61852 0 19.25V68.75C0 79.3815 8.61852 88 19.25 88H68.75C79.3815 88 88 79.3815 88 68.75V19.25C88 8.61852 79.3815 0 68.75 0Z" fill="#32675D"/>
+</g>
+<g id="looping-route">
+<path id="Vector_2" d="M28.1875 23.375V52.9375C28.1875 58.6328 32.8047 63.25 38.5 63.25H52.9375C58.6328 63.25 63.25 58.6328 63.25 52.9375V47.4375C63.25 41.7422 58.6328 37.125 52.9375 37.125H44.6875" stroke-width="6.875" stroke-linecap="round" stroke-linejoin="round" stroke="#F7F5EB"/>
+</g>
+<g id="tracking-dot">
+<path id="Vector_3" d="M44 42.625C47.0376 42.625 49.5 40.1626 49.5 37.125C49.5 34.0874 47.0376 31.625 44 31.625C40.9624 31.625 38.5 34.0874 38.5 37.125C38.5 40.1626 40.9624 42.625 44 42.625Z" fill="#F7F5EB"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_1">
+<rect width="88" height="88" fill="white"/>
+</clipPath>
+<clipPath id="clip1_0_1">
+<rect width="88" height="88" fill="white"/>
+</clipPath>
+</defs>
+</svg>
